@@ -316,7 +316,8 @@ fn main() {
             commands::platforms::all_platform_data,
             commands::platforms::archive_unarchive_platforms,
             commands::platforms::all_platform_images,
-            commands::update::install_and_update_cores
+            commands::update::install_and_update_cores,
+            commands::popular::upload_recent_file
         ])
         .setup(|app| {
             log_panics::init();

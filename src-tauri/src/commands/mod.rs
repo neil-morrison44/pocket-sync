@@ -5,5 +5,6 @@ pub mod files;
 pub mod firmware;
 pub mod platforms;
 pub mod plugins;
+pub mod popular;
 pub mod saves;
 pub mod update;

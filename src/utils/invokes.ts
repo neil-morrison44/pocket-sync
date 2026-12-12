@@ -343,3 +343,7 @@ export const invokeGetAllUpdatersFiles = async (): Promise<
 > => {
   return await invoke<Record<string, UpdatersJSON>>("get_all_updaters_files")
 }
+
+export const invokeUploadRecentFile = async (): Promise<void> => {
+  return await invoke("upload_recent_file")
+}

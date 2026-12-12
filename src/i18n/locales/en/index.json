@@ -610,6 +610,11 @@
       "ramble_2": "<b>Warning:</b> turning this off will mean that installing Required Files takes <b>much</b> longer.",
       "title": "Skip Alternate Assets"
     },
+    "recent_file": {
+      "title": "Upload recently played",
+      "checkbox": "Upload automatically",
+      "ramble": "On opening the SD card, anonymously upload your recently played file to be used for assigning popularity to cores"
+    },
     "hide_ai_score": {
       "title": "Hide AI Score",
       "ramble": "This will hide any parts of the UI which try to judge & present the amount of AI which has been used in developing a core.",
@@ -704,5 +709,11 @@
   "jobs": {
     "Running": "Cancel",
     "Stopping": "Cancelling..."
+  },
+  "popular": {
+    "recent_file_confirm": {
+      "title": "Submit Recently Played?",
+      "body": "Anonymously send your Pockets recently played file to be used for calculating popular cores, this can be changed later in Settings"
+    }
   }
 }

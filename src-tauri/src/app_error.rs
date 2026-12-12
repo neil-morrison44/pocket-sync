@@ -2,6 +2,7 @@ use serde::Serialize;
 use std::path::PathBuf;
 use std::time::SystemTimeError;
 use thiserror::Error;
+use time::error::Format;
 
 #[derive(Debug, Error)]
 pub enum AppError {
@@ -22,6 +23,9 @@ pub enum AppError {
 
     #[error(transparent)]
     SystemTimeError(#[from] SystemTimeError),
+
+    #[error(transparent)]
+    TimeFormatError(#[from] Format),
 
     #[error("transparent")]
     Serde(#[from] serde_json::Error),

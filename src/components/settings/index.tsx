@@ -89,6 +89,21 @@ export const Settings = () => {
         </div>
 
         <div className="settings__row">
+          <h3 className="settings__row-title">{t("recent_file.title")}</h3>
+          <div className="settings__ramble">{t("recent_file.ramble")}</div>
+          <label className="settings__checkbox">
+            {t("recent_file.checkbox")}
+            <input
+              type="checkbox"
+              checked={config.upload_recent_file}
+              onChange={({ target }) =>
+                updateConfig("upload_recent_file", target.checked)
+              }
+            />
+          </label>
+        </div>
+
+        <div className="settings__row">
           <h3 className="settings__row-title">{t("archive.title")}</h3>
           <div className="settings__ramble">{t("archive.warning")}</div>
           {/* eslint-disable-next-line react/jsx-no-literals */}
