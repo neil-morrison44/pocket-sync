@@ -16,6 +16,7 @@ import { useTranslation } from "react-i18next"
 import { useInventoryItem } from "../../hooks/useInventoryItem"
 import {
   CorePlatformSelectorFamily,
+  inventoryCoreCountAtom,
   PlatformInventoryImageSelectorFamily,
 } from "../../jotai/inventory/selectors"
 import { PlatformImage } from "./platformImage"
@@ -24,6 +25,8 @@ import { PocketSyncConfigSelector } from "../../jotai/config/selectors"
 import { useAtomValue } from "jotai"
 import { aiCheckAtom } from "../../jotai/cores/atoms"
 import { useMemo } from "react"
+import { RankForCoreSelectorFamily } from "../../jotai/popular/selectors"
+import { useBEM } from "../../hooks/useBEM"
 
 type CoreItemProps = {
   coreName: string
@@ -80,6 +83,8 @@ export const CoreItem = ({ coreName, onClick }: CoreItemProps) => {
           </div>
 
           <Version coreName={coreName} />
+
+          <Rank coreName={coreName} />
 
           <div className="cores__author-tag">
             <img className="cores__author-tag-image" src={imageSrc} />
@@ -173,6 +178,7 @@ export const NotInstalledCoreItem = ({
         <div className="cores__info-blurb">
           <div className="cores__info-blurb-name">{platform_id}</div>
           <div className="version">{version}</div>
+          <Rank coreName={identifier} />
           <div className="cores__author-tag">
             <img className="cores__author-tag-image" src={authorImageUrl} />
 
@@ -182,6 +188,38 @@ export const NotInstalledCoreItem = ({
         </div>
       </div>
     </SearchContextSelfHidingConsumer>
+  )
+}
+
+const Rank = ({ coreName }: { coreName: string }) => {
+  const { t } = useTranslation("popular")
+  const rank = useAtomValue(RankForCoreSelectorFamily(coreName))
+  const totalCores = useAtomValue(inventoryCoreCountAtom)
+
+  const className = useBEM({
+    block: "cores",
+    element: "item-rank",
+    modifiers: {
+      gold: rank === 1,
+      silver: rank === 2,
+      bronze: rank === 3,
+    },
+  })
+
+  if (!rank) return null
+  return (
+    <div className={className}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        height="1.4em"
+        width="1.4em"
+        fill="currentColor"
+      >
+        <path d="M5,20V18H19v2H5Zm0-3.5L3.73,8.48q-0.05,0-0.11,0.01T3.5,8.5q-0.63,0-1.06-0.44T2,7T2.44,5.94T3.5,5.5T4.56,5.94T5,7Q5,7.18 4.96,7.32T4.88,7.6L8,9l3.13-4.28q-0.27-0.2-0.45-0.52T10.5,3.5q0-0.63 0.44-1.06T12,2t1.06,0.44T13.5,3.5q0,0.38-0.17,0.7T12.88,4.72L16,9l3.13-1.4q-0.05-0.13-0.09-0.27T19,7q0-0.63 0.44-1.06T20.5,5.5t1.06,0.44T22,7T21.56,8.06T20.5,8.5q-0.05,0-0.11-0.01q-0.06-0.01-0.11-0.01L19,16.5H5Zm1.7-2H17.3l0.65-4.18l-2.62,1.15L12,6.9L8.68,11.48L6.05,10.33L6.7,14.5Zm5.3,0Z" />
+      </svg>
+      {t("overall_rank_short", { rank: rank, total: totalCores })}
+    </div>
   )
 }
 

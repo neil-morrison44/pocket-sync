@@ -108,3 +108,27 @@
   justify-content: center;
   align-items: center;
 }
+
+.cores__item-rank {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cores__item-rank--gold {
+  svg {
+    color: #efbf04;
+  }
+}
+
+.cores__item-rank--silver {
+  svg {
+    color: #c4c4c4;
+  }
+}
+
+.cores__item-rank--bronze {
+  svg {
+    color: #ce8946;
+  }
+}

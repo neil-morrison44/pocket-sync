@@ -167,7 +167,8 @@
       "filters_group": "Filters",
       "sort_options": {
         "name": "Name",
-        "last_update": "Last update"
+        "last_update": "Last update",
+        "popularity": "Popularity"
       }
     },
     "install_tip": "You can also install cores (or anything else in a zip) by dragging the .zip into this window",
@@ -711,9 +712,14 @@
     "Stopping": "Cancelling..."
   },
   "popular": {
+    "title": "Popularity",
     "recent_file_confirm": {
       "title": "Submit Recently Played?",
       "body": "Anonymously send your Pockets recently played file to be used for calculating popular cores, this can be changed later in Settings"
-    }
+    },
+    "player_count": "{count} players",
+    "overall_rank_short": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} / {total}",
+    "overall_rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} out of {total} cores",
+    "platform_rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} out of {count} for {platform}"
   }
 }

@@ -9,6 +9,11 @@ export const inventoryCoreListAtom = atom<Promise<string[]>>(async (get) => {
   return inventory.cores.data.map(({ id }) => id)
 })
 
+export const inventoryCoreCountAtom = atom<Promise<number>>(async (get) => {
+  const inventoryList = await get(inventoryCoreListAtom)
+  return inventoryList.length
+})
+
 export const inventoryAuthorListAtom = atom<Promise<string[]>>(async (get) => {
   const coreList = await get(inventoryCoreListAtom)
   const authorSet = new Set(
