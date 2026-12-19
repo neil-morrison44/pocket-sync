@@ -1,4 +1,17 @@
 # Changelog
+<a id="v7.3.0"></a>
+# [v7.3.0 - shows core popularity - opt-in tracking of recently played](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.3.0) - 2026-12-19
+
+## What's Changed
+* Opt-in automatic submit recent file by [@neil-morrison44](https://github.com/neil-morrison44) in [#512](https://github.com/neil-morrison44/pocket-sync/pull/512)
+* Adds popularity to the UI by [@neil-morrison44](https://github.com/neil-morrison44) in [#514](https://github.com/neil-morrison44/pocket-sync/pull/514)
+
+
+**Full Changelog**: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.1...v7.3.0
+
+[Changes][v7.3.0]
+
+
 <a id="v7.2.1"></a>
 # [v7.2.1 - Better JSON errors, hopefully fix too many open files error, some security updates](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.2.1) - 2026-11-06
 
@@ -2090,6 +2103,7 @@ Search is improved a lot:
 [Changes][v0.1.0]
 
 
+[v7.3.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.1...v7.3.0
 [v7.2.1]: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.0...v7.2.1
 [v7.2.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.1.1...v7.2.0
 [v7.1.1]: https://github.com/neil-morrison44/pocket-sync/compare/v7.1.0...v7.1.1
