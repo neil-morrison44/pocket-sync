@@ -29,6 +29,7 @@ import {
 } from "../../jotai/cores/atoms"
 import { useAtom, useAtomValue } from "jotai"
 import { useSmoothedAtomValue } from "../../utils/jotai"
+import { popularCoresAtom } from "../../jotai/popular/atoms"
 
 export const Cores = () => {
   const [selectedCore, setSelectedCore] = useAtom(selectedSubviewSelector)
@@ -118,17 +119,25 @@ const CoreList = ({
   const { t } = useTranslation("cores")
   const coresList = useAtomValue(coresListSelector)
   const coreInventory = useSmoothedAtomValue(coreInventoryAtom)
+  const popularCores = useAtomValue(popularCoresAtom)
 
   const notInstalledCores = useMemo(
     () =>
       coreInventory.cores.data
         .filter(({ id }) => !coresList.includes(id))
         .sort((a, b) => {
-          const dateA = new Date(a.releases[0].core.metadata.date_release)
-          const dateB = new Date(b.releases[0].core.metadata.date_release)
           switch (sortMode) {
-            case "last_update":
+            case "last_update": {
+              const dateA = new Date(a.releases[0].core.metadata.date_release)
+              const dateB = new Date(b.releases[0].core.metadata.date_release)
               return dateB.getTime() - dateA.getTime()
+            }
+            case "popularity": {
+              return (
+                (popularCores[b.id]?.players || 0) -
+                (popularCores[a.id]?.players || 0)
+              )
+            }
             case "name":
             default:
               return a.id.localeCompare(b.id)
@@ -165,6 +174,14 @@ const CoreList = ({
 
           return dateB.getTime() - dateA.getTime()
         })
+
+      case "popularity": {
+        return [...coresList].sort((a, b) => {
+          return (
+            (popularCores[b]?.players || 0) - (popularCores[a]?.players || 0)
+          )
+        })
+      }
 
       case "name":
       default:
@@ -243,7 +260,7 @@ const SortModeOption = ({
   const { t } = useTranslation("cores")
   return (
     <ControlsSelect
-      options={["name", "last_update"]}
+      options={["name", "last_update", "popularity"]}
       selected={sortMode}
       onChange={setSortMode}
       i18nPrefix="cores:controls.sort_options"

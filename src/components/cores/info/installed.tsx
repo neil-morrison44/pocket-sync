@@ -56,6 +56,7 @@ import { aiCheckAtom } from "../../../jotai/cores/atoms"
 import { AIReport } from "./aiReport"
 import { PocketSyncConfigSelector } from "../../../jotai/config/selectors"
 import { PluginMiniItem } from "../../plugins/miniItem"
+import { Popular } from "./popular"
 
 type CoreInfoProps = {
   coreName: string
@@ -200,6 +201,10 @@ export const InstalledCoreInfo = ({ coreName, onBack }: CoreInfoProps) => {
             </strong>
             <AuthorTag coreName={coreName} />
           </div>
+
+          <Suspense>
+            <Popular coreName={coreName} />
+          </Suspense>
 
           <Suspense>
             <div className="core-info__info-row core-info__info-row--right core-info__info-row--hide-if-null">

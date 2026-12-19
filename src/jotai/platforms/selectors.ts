@@ -73,13 +73,24 @@ export const CoresForPlatformSelectorFamily = atomFamily<
   })
 )
 
+export const MainPlatformIdForCoreSelectorFamily = atomFamily<
+  string,
+  Atom<Promise<string>>
+>((coreName: string) =>
+  atom(async (get) => {
+    const coreInfo = await get(CoreInfoSelectorFamily(coreName))
+    return coreInfo.core.metadata.platform_ids[0]
+  })
+)
+
 export const MainPlatformForCoreSelectorFamily = atomFamily<
   string,
   Atom<Promise<PlatformInfoJSON>>
 >((coreName: string) =>
   atom(async (get) => {
-    const coreInfo = await get(CoreInfoSelectorFamily(coreName))
-    const mainPlatformId = coreInfo.core.metadata.platform_ids[0]
+    const mainPlatformId = await get(
+      MainPlatformIdForCoreSelectorFamily(coreName)
+    )
     return get(PlatformInfoSelectorFamily(mainPlatformId))
   })
 )
