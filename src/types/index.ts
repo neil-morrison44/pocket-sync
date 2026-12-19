@@ -251,6 +251,7 @@ export type PocketSyncConfig = {
   gb_palette_convert?: boolean
   plugins?: string[]
   hide_ai_score?: boolean
+  upload_recent_file?: boolean
 }
 
 export type SaveConfig = {

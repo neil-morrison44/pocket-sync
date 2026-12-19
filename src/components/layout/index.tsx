@@ -16,6 +16,7 @@ import "./index.css"
 import { useTranslation } from "react-i18next"
 import { enableGlobalZipInstallAtom } from "../../jotai/atoms"
 import { useAtom, useAtomValue } from "jotai"
+import { AutoUploadRecent } from "../popular"
 
 const Saves = React.lazy(() =>
   import("../saves").then((i) => ({ default: i.Saves }))
@@ -95,6 +96,9 @@ export const Layout = () => {
       {enableGlobalZipInstall && <ZipInstall />}
       <Suspense>
         <AutoBackup />
+      </Suspense>
+      <Suspense>
+        <AutoUploadRecent />
       </Suspense>
       <div className="layout__sidebar-menu" ref={sidebarRef}>
         {VIEWS_LIST.map((v) => (
