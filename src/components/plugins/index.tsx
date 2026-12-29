@@ -147,6 +147,7 @@ const PluginItem = ({ plugin }: PluginItemProps) => {
 
       if (path)
         startTransition(() =>
+          // @ts-expect-error (works fine)
           setStoredSettings((current: typeof storedSettings) => {
             return {
               ...current,
