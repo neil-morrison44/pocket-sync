@@ -4,19 +4,28 @@ use extism::{
 use log::{debug, error, info, warn};
 use reqwest::{Client, header};
 use serde::{Deserialize, Serialize};
-use std::sync::mpsc;
+use std::{collections::HashMap, sync::mpsc};
 use sys_locale::get_locale;
 use tauri::{Emitter, Listener, Manager};
 use tokio::fs;
 
 use crate::{PocketSyncState, app_error::AppError};
 
-#[derive(Deserialize, Default, Debug)]
+#[derive(Deserialize, Serialize, Default, Debug)]
 struct PluginInfo {
+    runtime_version: Option<u16>,
     name: String,
     description: Option<String>,
     logo_url: Option<String>,
     allowed_hosts: Vec<String>,
+    paths: Option<HashMap<String, PluginPath>>,
+}
+
+#[derive(Deserialize, Serialize, Default, Debug)]
+struct PluginPath {
+    description: Option<String>,
+    required: bool,
+    access: String,
 }
 
 #[derive(Clone, Serialize, Deserialize, FromBytes, Debug)]
@@ -55,6 +64,13 @@ pub struct PluginListItem {
     github_url: String,
     logo_url: Option<String>,
     description: Option<String>,
+    runtime_version: Option<u16>,
+    paths: Option<HashMap<String, PluginPath>>,
+}
+
+#[derive(Serialize, Deserialize, Default, Debug)]
+pub struct PluginSettings {
+    paths: Option<HashMap<String, String>>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -87,6 +103,7 @@ pub async fn run_plugin(
     app_handle: tauri::AppHandle,
     window: tauri::WebviewWindow,
     plugin_id: String,
+    settings: PluginSettings,
 ) -> Result<(), AppError> {
     debug!("Command: run_plugin for {}", plugin_id);
 
@@ -121,11 +138,18 @@ pub async fn run_plugin(
         let wasm_path = plugin_data_dir.join("plugin.wasm");
         let wasm_file = Wasm::file(wasm_path);
 
-        let manifest = Manifest::new([wasm_file])
+        let mut manifest = Manifest::new([wasm_file])
             .with_allowed_path(pocket_path.to_string_lossy().to_string(), "pocket")
             .with_allowed_path(host_path_dir.to_string_lossy().to_string(), "host")
             .with_config_key("locale", locale)
             .with_allowed_hosts(plugin_info.allowed_hosts.clone().into_iter());
+
+        if let Some(paths) = settings.paths {
+            for (name, path) in &paths {
+                debug!("Adding path {path} as {name}");
+                manifest = manifest.with_allowed_path(path.to_string(), name);
+            }
+        }
 
         let user_data = UserData::new(());
 
@@ -372,6 +396,8 @@ pub async fn list_and_install_plugins(
             github_url: plugin_url,
             logo_url: plugin_info.logo_url,
             description: plugin_info.description,
+            paths: plugin_info.paths,
+            runtime_version: plugin_info.runtime_version,
         });
     }
 

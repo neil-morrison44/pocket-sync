@@ -280,9 +280,13 @@ export const invokeListAndInstallPlugins = async (
   })
 }
 
-export const invokeRunPlugin = async (pluginId: string): Promise<void> => {
+export const invokeRunPlugin = async (
+  pluginId: string,
+  settings?: Record<string, any>
+): Promise<void> => {
   return await invoke("run_plugin", {
     pluginId,
+    settings,
   })
 }
 

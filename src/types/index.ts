@@ -407,11 +407,16 @@ export type MROMInfo = {
 
 export type PocketPluginInfo = {
   id: string
+  runtime_version: number
   version: string
   name: string
   github_url: string
   logo_url?: string
   description?: string
+  paths: Record<
+    string,
+    { description?: string; required: boolean; access: "read" | "write" }
+  >
 }
 
 export type AICheckJSON = Partial<
