@@ -47,9 +47,9 @@ export const atomWithAppLocalStorage = <T>(
       }
       return value
     },
-    async (_get, set, newValue: T) => {
+    async (get, set, newValue: T) => {
       set(baseAtom, newValue)
-      const text = JSON.stringify(newValue, null, 2)
+      const text = JSON.stringify(get(baseAtom), null, 2)
       await writeTextFile(`${fileName}.json`, text, {
         baseDir: BaseDirectory.AppLocalData,
       })

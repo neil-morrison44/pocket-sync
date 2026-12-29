@@ -11,6 +11,8 @@ export const pluginListSelector = atomWithRefresh<Promise<PocketPluginInfo[]>>(
     const plugins = config.plugins || []
     const githubToken = await get(githubTokenAtom)
 
+    console.log("C", { plugins })
+
     return await invokeListAndInstallPlugins(plugins, githubToken.value)
   }
 )

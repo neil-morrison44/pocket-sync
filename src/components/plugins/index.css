@@ -11,7 +11,7 @@
   padding: 20px;
   display: grid;
   overflow: auto;
-  grid-template-columns: min-content auto 1fr 1fr;
+  grid-template-columns: min-content auto min-content 1fr 1fr;
   grid-auto-flow: column;
   gap: 32px;
   row-gap: 24px;
@@ -22,16 +22,16 @@
 }
 
 .plugins__item {
-  grid-column: 1 / 5;
+  grid-column: 1 / 6;
   background-color: var(--info-colour);
   display: grid;
   padding: 20px;
   border-radius: 12px;
   grid-template-areas:
-    "i n p r"
-    "i v p r"
-    "i d p r"
-    "i l p r";
+    "i n s p r"
+    "i v s p r"
+    "i d s p r"
+    "i l s p r";
   justify-content: start;
   grid-template-columns: subgrid;
 }
@@ -132,6 +132,12 @@
   background-color: var(--red-colour);
 }
 
+.plugins__item-settings-button {
+  grid-area: s;
+  align-items: center;
+  display: flex;
+}
+
 .plugins__info {
   background-color: var(--info-colour);
   width: calc(100% + 20px);
@@ -163,4 +169,36 @@
   display: flex;
   flex-direction: row;
   gap: 8px;
+}
+
+.plugins__settings-modal {
+  display: flex;
+}
+
+.plugins__settings-paths {
+  background-color: var(--info-colour);
+  padding-block: 10px;
+  gap: 5px;
+  border-radius: 10px;
+  padding: 12px;
+  flex-grow: 1;
+  overflow: auto;
+}
+
+.plugins__settings-paths-item {
+  border-bottom: 1px solid white;
+  align-items: center;
+  display: grid;
+  grid-template-areas:
+    "n p"
+    "d d"
+    "a r";
+  grid-template-columns: min-content 1fr;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.plugins__settings-paths-input {
+  grid-area: p;
+  background-color: var(--hover-colour);
 }

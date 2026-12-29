@@ -357,10 +357,15 @@
   },
   "plugins": {
     "buttons": {
-      "add": "Add Plugin",
+      "add": "Add Plugin via URL",
       "refresh": "Refresh"
     },
+    "warnings": {
+      "host_runtime_too_low": "Warning, plugin expects a newer version of the host runtime than this version of Pocket Sync supports.\n\nPlugin may fail, run anyway?",
+      "missing_required_paths": "Warning, the plugin requires some paths to be set which aren't set.\n\nPlugin may fail, run anyway?"
+    },
     "remove": "Remove",
+    "settings": "Settings",
     "confirm_remove": "This will also remove any local data the plugin has stored on this computer, are you sure?",
     "confirm_exit": "The plugin is still running, are you sure you want to close the window?",
     "safe_to_close": "Plugin has finished, this window can be closed",
@@ -371,6 +376,14 @@
       "add": "Verify & install plugin",
       "cancel": "Cancel",
       "invalid": "No valid plugin found at that URL"
+    },
+    "settings_modal": {
+      "title": "Settings: {name}",
+      "close": "Close",
+      "required": "Required",
+      "read": "Read",
+      "write": "Read & Write",
+      "path_unset": "Click here to set path"
     }
   },
   "palettes": {

@@ -28,7 +28,7 @@ export const PluginMiniItem = ({ url }: { url: string }) => {
   return (
     <div
       className="plugins-mini-item plugins-mini-item--run"
-      onClick={() => openPluginWindow(pluginInfo.id, pluginInfo.name)}
+      onClick={() => openPluginWindow(pluginInfo)}
     >
       {pluginInfo.logo_url && (
         <img style={{ gridArea: "i" }} src={pluginInfo.logo_url} />

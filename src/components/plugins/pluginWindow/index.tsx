@@ -23,6 +23,10 @@ type HostMessage = { Answer: { name: string; value: string } } | "Kill"
 // feeds it down to <PluginWindowView>, which is pure presentation (and so can
 // be previewed directly in Storybook without any Tauri).
 export const PluginWindow = ({ pluginId }: PluginWindowProps) => {
+  const searchParams = new URLSearchParams(window.location.search)
+  const settings = JSON.parse(atob(searchParams.get("settings") ?? btoa("{}")))
+  console.log({ settings })
+
   const [messageLog, setMessageLog] = useState<string[]>([""])
   const { t } = useTranslation("plugins")
   const [closeWindowOnExit, setCloseWindowOnExit] = useState<boolean>(false)
@@ -58,7 +62,7 @@ export const PluginWindow = ({ pluginId }: PluginWindowProps) => {
       if (invokedPluginRef.current !== pluginId && !ignore) {
         invokedPluginRef.current = pluginId
         console.log(`Triggering Rust backend for plugin: ${pluginId}`)
-        await invokeRunPlugin(pluginId)
+        await invokeRunPlugin(pluginId, settings)
       }
     }
 
