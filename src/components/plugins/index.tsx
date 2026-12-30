@@ -20,13 +20,16 @@ import { useBEM } from "../../hooks/useBEM"
 import { Trans, useTranslation } from "react-i18next"
 import { invokeUninstallPlugin } from "../../utils/invokes"
 import { ask, open } from "@tauri-apps/plugin-dialog"
-import { usePluginRunner } from "./hooks"
+import { useAddPlugin, usePluginRunner } from "./hooks"
 import { allUpdatersFilesSelector } from "../../jotai/cores/selectors"
 import { PluginMiniItem } from "./miniItem"
 import { pluginSettingsAtom } from "../../jotai/plugins/atoms"
+import { PluginCatalogueModal } from "./catalogue"
 
 export const Plugins = () => {
   const [addPluginModalOpen, setAddPluginModalOpen] = useState<boolean>(false)
+  const [addFromCatalogueModalOpen, setAddFromCatalogueModalOpen] =
+    useState<boolean>(false)
   const { t } = useTranslation("plugins")
   const [plugins, refreshPlugins] = useAtom(pluginListSelector)
 
@@ -35,9 +38,19 @@ export const Plugins = () => {
       {addPluginModalOpen && (
         <AddPluginModal onClose={() => setAddPluginModalOpen(false)} />
       )}
+      {addFromCatalogueModalOpen && (
+        <Suspense>
+          <PluginCatalogueModal
+            onClose={() => setAddFromCatalogueModalOpen(false)}
+          />
+        </Suspense>
+      )}
       <Controls>
         <ControlsButton onClick={() => setAddPluginModalOpen(true)}>
           {t("buttons.add")}
+        </ControlsButton>
+        <ControlsButton onClick={() => setAddFromCatalogueModalOpen(true)}>
+          {t("buttons.add_from_catalogue")}
         </ControlsButton>
         <ControlsButton onClick={() => refreshPlugins()}>
           {t("buttons.refresh")}
@@ -250,44 +263,18 @@ type AddPluginModalProps = {
 }
 
 const AddPluginModal = ({ onClose }: AddPluginModalProps) => {
-  const updateConfig = useUpdateConfig()
   const [urlText, setUrlText] = useState<string>("")
   const [urlIsInvalid, setUrlIsUnvalid] = useState<boolean>(false)
   const { t } = useTranslation("plugins")
+  const addPlugin = useAddPlugin()
 
-  const addPlugin = useAtomCallback(
-    useCallback(
-      async (get) => {
-        const info = getGitHubInfo(urlText)
-        if (!info) {
-          setUrlIsUnvalid(true)
-          return
-        }
-        const { owner, repo } = info
-        const releases = await get(
-          GithubReleasesSelectorFamily({ owner, repo })
-        )
-
-        if (releases.length === 0) {
-          setUrlIsUnvalid(true)
-          return
-        }
-
-        const assets = releases[0].assets.map(({ name }) => name)
-        if (
-          !assets.includes("plugin.wasm") ||
-          !assets.includes("plugin.json")
-        ) {
-          setUrlIsUnvalid(true)
-          return
-        }
-
-        updateConfig("plugins", (current) => [...(current || []), urlText])
-        onClose()
-      },
-      [urlText, setUrlIsUnvalid]
+  const addInputPlugin = useCallback(() => {
+    addPlugin(
+      urlText,
+      () => setUrlIsUnvalid(true),
+      () => onClose()
     )
-  )
+  }, [])
 
   return (
     <Modal className="modal--fit-content">
@@ -298,7 +285,7 @@ const AddPluginModal = ({ onClose }: AddPluginModalProps) => {
         onChange={({ target }) => setUrlText(target.value)}
       />
       {urlIsInvalid && <div>{t("add_modal.invalid")}</div>}
-      <button onClick={addPlugin}>{t("add_modal.add")}</button>
+      <button onClick={addInputPlugin}>{t("add_modal.add")}</button>
       <button onClick={onClose}>{t("add_modal.cancel")}</button>
     </Modal>
   )

@@ -358,8 +358,10 @@
   "plugins": {
     "buttons": {
       "add": "Add Plugin via URL",
+      "add_from_catalogue": "Add from catalogue",
       "refresh": "Refresh"
     },
+    "catalogue": { "add": "Add", "adding": "Adding plugin..." },
     "warnings": {
       "host_runtime_too_low": "Warning, plugin expects a newer version of the host runtime than this version of Pocket Sync supports.\n\nPlugin may fail, run anyway?",
       "missing_required_paths": "Warning, the plugin requires some paths to be set which aren't set.\n\nPlugin may fail, run anyway?"
