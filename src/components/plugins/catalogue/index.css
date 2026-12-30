@@ -1,0 +1,62 @@
+.plugin-catalogue-modal__list {
+  overflow: auto;
+  background-color: var(--info-colour);
+  border-radius: 6px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr max-content;
+}
+
+.plugin-catalogue-modal__list-item {
+  display: grid;
+  grid-column: 1 / 3;
+  grid-template-columns: subgrid;
+  grid-template-areas:
+    "n t"
+    "a t"
+    "d b";
+  padding: 12px 0;
+  gap: 6px;
+  border-bottom: 1px solid white;
+}
+
+.plugin-catalogue-modal__list-item-name {
+  font-size: 1.25rem;
+  grid-area: n;
+}
+
+.plugin-catalogue-modal__list-item-author {
+  font-size: 1.25rem;
+  grid-area: a;
+}
+
+.plugin-catalogue-modal__list-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-area: t;
+  align-self: center;
+}
+
+.plugin-catalogue-modal__list-item-desc {
+  grid-area: d;
+  text-wrap: wrap;
+}
+
+.plugin-catalogue-modal__list-item-tag {
+  border: 1px white solid;
+  padding: 0 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.plugin-catalogue-modal__add-button {
+  grid-area: b;
+  border: 1px white solid;
+  padding: 0 6px;
+  border-radius: 6px;
+  background-color: var(--green-colour);
+  padding: 2px;
+  align-self: center;
+  text-align: center;
+}

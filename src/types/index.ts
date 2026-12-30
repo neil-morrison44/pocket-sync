@@ -436,3 +436,14 @@ export type AICheckJSON = Partial<
     }
   >
 >
+
+export type PluginCatalogueItem = {
+  id: string
+  repo: string
+  name: string
+  author: string
+  description: string
+  tags: string[]
+  requires_input: boolean
+  links: string[]
+}

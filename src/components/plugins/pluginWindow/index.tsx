@@ -25,7 +25,6 @@ type HostMessage = { Answer: { name: string; value: string } } | "Kill"
 export const PluginWindow = ({ pluginId }: PluginWindowProps) => {
   const searchParams = new URLSearchParams(window.location.search)
   const settings = JSON.parse(atob(searchParams.get("settings") ?? btoa("{}")))
-  console.log({ settings })
 
   const [messageLog, setMessageLog] = useState<string[]>([""])
   const { t } = useTranslation("plugins")
