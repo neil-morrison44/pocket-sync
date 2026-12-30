@@ -1,4 +1,17 @@
 # Changelog
+<a id="v7.4.0"></a>
+# [v7.4.0 - Adds support for plugin catalogue & plugins with paths](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.4.0) - 2026-12-30
+
+## What's Changed
+* Adds support for plugin runtime 2 by [@neil-morrison44](https://github.com/neil-morrison44) in [#517](https://github.com/neil-morrison44/pocket-sync/pull/517)
+* Add plugin catalogue by [@neil-morrison44](https://github.com/neil-morrison44) in [#518](https://github.com/neil-morrison44/pocket-sync/pull/518)
+
+
+**Full Changelog**: https://github.com/neil-morrison44/pocket-sync/compare/v7.3.0...v7.4.0
+
+[Changes][v7.4.0]
+
+
 <a id="v7.3.0"></a>
 # [v7.3.0 - shows core popularity - opt-in tracking of recently played](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.3.0) - 2026-12-19
 
@@ -2103,6 +2116,7 @@ Search is improved a lot:
 [Changes][v0.1.0]
 
 
+[v7.4.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.3.0...v7.4.0
 [v7.3.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.1...v7.3.0
 [v7.2.1]: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.0...v7.2.1
 [v7.2.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.1.1...v7.2.0
