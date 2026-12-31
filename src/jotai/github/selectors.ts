@@ -26,8 +26,8 @@ export const GithubReleasesSelectorFamily = atomFamilyDeepEqual<
       { headers, signal }
     )
 
-    if (response.status === 403) {
-      // try without headers, incase the org has disabled the type of auth
+    if (response.status === 401 || response.status === 403) {
+      // try without headers, in case the token is rejected or the org disabled that type of auth
       response = await fetch(
         `https://api.github.com/repos/${owner}/${repo}/releases`,
         { signal }
