@@ -262,7 +262,7 @@ type AddPluginModalProps = {
   onClose: () => void
 }
 
-const AddPluginModal = ({ onClose }: AddPluginModalProps) => {
+export const AddPluginModal = ({ onClose }: AddPluginModalProps) => {
   const [urlText, setUrlText] = useState<string>("")
   const [urlIsInvalid, setUrlIsUnvalid] = useState<boolean>(false)
   const { t } = useTranslation("plugins")
@@ -274,7 +274,7 @@ const AddPluginModal = ({ onClose }: AddPluginModalProps) => {
       () => setUrlIsUnvalid(true),
       () => onClose()
     )
-  }, [])
+  }, [addPlugin, urlText, onClose])
 
   return (
     <Modal className="modal--fit-content">
