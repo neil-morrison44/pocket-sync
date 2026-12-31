@@ -11,6 +11,16 @@ import { useUpdateConfig } from "../settings/hooks/useUpdateConfig"
 
 const HOST_RUNTIME_VERSION = 2
 
+const encodePluginSettings = (settings: Record<string, unknown>) => {
+  const json = JSON.stringify(settings)
+  // btoa only accepts Latin-1; JSON unicode escapes stay ASCII and JSON.parse
+  // restores the original strings in the plugin window.
+  const ascii = json.replace(/[^\x00-\x7f]/g, (char) =>
+    `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`
+  )
+  return btoa(ascii)
+}
+
 export const usePluginRunner = () => {
   const { t } = useTranslation("plugins")
   const [isRunning, setIsRunning] = useState<boolean>(false)
@@ -19,7 +29,7 @@ export const usePluginRunner = () => {
   const openPluginWindow = useCallback(
     async (plugin: PocketPluginInfo) => {
       const allRequiredPathsSet = Object.entries(plugin.paths ?? {})
-        .filter(([_, { required }]) => !required)
+        .filter(([_, { required }]) => required)
         .map(([pathName]) => pluginSettings?.[plugin.id]?.paths?.[pathName])
         .every((p) => p !== undefined)
 
@@ -45,8 +55,8 @@ export const usePluginRunner = () => {
         if (!confirmRuntime) return
       }
 
-      const settingsBlob = btoa(
-        JSON.stringify(pluginSettings?.[plugin.id] || {})
+      const settingsBlob = encodePluginSettings(
+        pluginSettings?.[plugin.id] || {}
       )
 
       setIsRunning(true)
