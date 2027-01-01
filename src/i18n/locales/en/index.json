@@ -383,8 +383,6 @@
       "title": "Settings: {name}",
       "close": "Close",
       "required": "Required",
-      "read": "Read",
-      "write": "Read & Write",
       "path_unset": "Click here to set path"
     }
   },
