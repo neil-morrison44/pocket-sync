@@ -1,7 +1,7 @@
 use log::trace;
 use std::hash::{Hash, Hasher};
 use std::{path::PathBuf, time::SystemTime};
-use tokio::fs::create_dir;
+use tokio::fs::create_dir_all;
 use tokio::{fs::File, io};
 
 pub static FILE_CACHE_FOLDER: &str = "file_caches";
@@ -63,7 +63,7 @@ async fn write_to_cache(
 ) -> Option<PathBuf> {
     let file_name = generate_filename_hash(path, modified);
     if !file_cache_dir.exists() {
-        if let Err(err) = create_dir(&file_cache_dir).await {
+        if let Err(err) = create_dir_all(&file_cache_dir).await {
             println!(
                 "Error creating {} as file cache {}",
                 &file_cache_dir.display(),
@@ -85,4 +85,34 @@ fn generate_filename_hash(path: &PathBuf, time: &SystemTime) -> String {
     path.hash(&mut hasher);
     time.hash(&mut hasher);
     format!("{:x}.bin", hasher.finish())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use tokio::io::AsyncReadExt;
+
+    #[tokio::test]
+    async fn caches_files_when_app_cache_dir_does_not_exist() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("source.bin");
+        let cache_dir = temp.path().join("app").join("cache");
+        let data = vec![42u8; 1024];
+        tokio::fs::write(&path, &data).await.unwrap();
+
+        let mut file = get_file_with_cache(&path, &cache_dir).await.unwrap();
+        let mut contents = Vec::new();
+        file.read_to_end(&mut contents).await.unwrap();
+        assert_eq!(contents, data);
+
+        let modified = tokio::fs::metadata(&path)
+            .await
+            .unwrap()
+            .modified()
+            .unwrap();
+        let cached = cache_dir
+            .join(FILE_CACHE_FOLDER)
+            .join(generate_filename_hash(&path, &modified));
+        assert_eq!(tokio::fs::read(cached).await.unwrap(), data);
+    }
 }
