@@ -198,9 +198,6 @@ const PluginItem = ({ plugin }: PluginItemProps) => {
                     <div style={{ gridArea: "r" }}>
                       {required ? t("settings_modal.required") : ""}
                     </div>
-                    <div style={{ gridArea: "a" }}>
-                      {t(`settings_modal.${access}`)}
-                    </div>
                     <button
                       className="plugins__settings-paths-input"
                       onClick={() => setPath(name)}

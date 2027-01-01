@@ -115,7 +115,7 @@ export const Layout = () => {
         {isPending && <Loader />}
       </div>
       <div className="layout__content">
-        <ErrorBoundary key={String(view)}>
+        <ErrorBoundary key={JSON.stringify(view)}>
           <Suspense fallback={<Loader fullHeight />}>
             <div>
               {view === "Screenshots" && <Screenshots />}

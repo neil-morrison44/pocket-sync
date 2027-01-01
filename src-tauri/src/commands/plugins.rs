@@ -144,6 +144,8 @@ pub async fn run_plugin(
             .with_config_key("locale", locale)
             .with_allowed_hosts(plugin_info.allowed_hosts.clone().into_iter());
 
+        manifest.memory.max_http_response_bytes = Some(100 * 1024 * 1024);
+
         if let Some(paths) = settings.paths {
             for (name, path) in &paths {
                 debug!("Adding path {path} as {name}");
