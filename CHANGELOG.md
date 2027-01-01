@@ -1,4 +1,22 @@
 # Changelog
+<a id="v7.4.2"></a>
+# [v7.4.2 - Raise plugin download limit & other fixes](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.4.2) - 2027-01-01
+
+## What's Changed
+* fix: don't crash when GitHub rejects the saved token by [@Arbab1308](https://github.com/Arbab1308) in [#524](https://github.com/neil-morrison44/pocket-sync/pull/524)
+* fix(plugins): check required paths and encode non-ASCII settings by [@BalderSKY](https://github.com/BalderSKY) in [#523](https://github.com/neil-morrison44/pocket-sync/pull/523)
+* Fix cache creation when the app cache directory is missing by [@naman-sharma12345](https://github.com/naman-sharma12345) in [#516](https://github.com/neil-morrison44/pocket-sync/pull/516)
+* Raises the plugin download limit by [@neil-morrison44](https://github.com/neil-morrison44) in [#526](https://github.com/neil-morrison44/pocket-sync/pull/526)
+
+## New Contributors
+* [@Arbab1308](https://github.com/Arbab1308) made their first contribution in [#524](https://github.com/neil-morrison44/pocket-sync/pull/524)
+* [@naman-sharma12345](https://github.com/naman-sharma12345) made their first contribution in [#516](https://github.com/neil-morrison44/pocket-sync/pull/516)
+
+**Full Changelog**: https://github.com/neil-morrison44/pocket-sync/compare/v7.4.1...v7.4.2
+
+[Changes][v7.4.2]
+
+
 <a id="v7.4.1"></a>
 # [v7.4.1 - Fix adding a Plugin via URL](https://github.com/neil-morrison44/pocket-sync/releases/tag/v7.4.1) - 2026-12-31
 
@@ -2130,6 +2148,7 @@ Search is improved a lot:
 [Changes][v0.1.0]
 
 
+[v7.4.2]: https://github.com/neil-morrison44/pocket-sync/compare/v7.4.1...v7.4.2
 [v7.4.1]: https://github.com/neil-morrison44/pocket-sync/compare/v7.4.0...v7.4.1
 [v7.4.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.3.0...v7.4.0
 [v7.3.0]: https://github.com/neil-morrison44/pocket-sync/compare/v7.2.1...v7.3.0
